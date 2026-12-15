@@ -1,0 +1,14 @@
+[package]
+name = "gpu-smoke-check"
+version = "0.1.0"
+edition = "2024"
+description = "Cross-vendor wgpu compute & numerical precision smoke check for md-package Stage 1 (ADR-0002)"
+license = "MIT"
+
+[dependencies]
+bytemuck = "1.21"
+pollster = "0.4"
+wgpu = { version = "31.0.1", default-features = false, features = ["std", "wgpu-core", "metal", "vulkan", "wgsl"] }
+
+[dev-dependencies]
+naga = { version = "31", features = ["wgsl-in", "spv-out", "msl-out"] }

@@ -1,0 +1,396 @@
+{
+  "host": {
+    "os": "linux",
+    "arch": "x86_64",
+    "hostname": "lambda1",
+    "wgpu_version": "31.0.1"
+  },
+  "all_passed": true,
+  "discovered_adapters": [
+    {
+      "name": "Tesla V100-SXM2-32GB",
+      "vendor_id": "0x10de",
+      "device_id": "0x1db5",
+      "device_type": "DiscreteGpu",
+      "backend": "Vulkan",
+      "driver": "NVIDIA",
+      "driver_info": "550.163.01",
+      "min_subgroup_size": 32,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": true,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Tesla V100-SXM2-32GB",
+      "vendor_id": "0x10de",
+      "device_id": "0x1db5",
+      "device_type": "DiscreteGpu",
+      "backend": "Vulkan",
+      "driver": "NVIDIA",
+      "driver_info": "550.163.01",
+      "min_subgroup_size": 32,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": true,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Tesla V100-SXM2-32GB",
+      "vendor_id": "0x10de",
+      "device_id": "0x1db5",
+      "device_type": "DiscreteGpu",
+      "backend": "Vulkan",
+      "driver": "NVIDIA",
+      "driver_info": "550.163.01",
+      "min_subgroup_size": 32,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": true,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Tesla V100-SXM2-32GB",
+      "vendor_id": "0x10de",
+      "device_id": "0x1db5",
+      "device_type": "DiscreteGpu",
+      "backend": "Vulkan",
+      "driver": "NVIDIA",
+      "driver_info": "550.163.01",
+      "min_subgroup_size": 32,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": true,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Tesla V100-SXM2-32GB",
+      "vendor_id": "0x10de",
+      "device_id": "0x1db5",
+      "device_type": "DiscreteGpu",
+      "backend": "Vulkan",
+      "driver": "NVIDIA",
+      "driver_info": "550.163.01",
+      "min_subgroup_size": 32,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": true,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Tesla V100-SXM2-32GB",
+      "vendor_id": "0x10de",
+      "device_id": "0x1db5",
+      "device_type": "DiscreteGpu",
+      "backend": "Vulkan",
+      "driver": "NVIDIA",
+      "driver_info": "550.163.01",
+      "min_subgroup_size": 32,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": true,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Tesla V100-SXM2-32GB",
+      "vendor_id": "0x10de",
+      "device_id": "0x1db5",
+      "device_type": "DiscreteGpu",
+      "backend": "Vulkan",
+      "driver": "NVIDIA",
+      "driver_info": "550.163.01",
+      "min_subgroup_size": 32,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": true,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Tesla V100-SXM2-32GB",
+      "vendor_id": "0x10de",
+      "device_id": "0x1db5",
+      "device_type": "DiscreteGpu",
+      "backend": "Vulkan",
+      "driver": "NVIDIA",
+      "driver_info": "550.163.01",
+      "min_subgroup_size": 32,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": true,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "llvmpipe (LLVM 15.0.7, 256 bits)",
+      "vendor_id": "0x10005",
+      "device_id": "0x0000",
+      "device_type": "Cpu",
+      "backend": "Vulkan",
+      "driver": "llvmpipe",
+      "driver_info": "Mesa 23.2.1-1ubuntu3.1~22.04.4 (LLVM 15.0.7)",
+      "min_subgroup_size": 8,
+      "max_subgroup_size": 8,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": true,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    }
+  ],
+  "evaluated_adapters": [
+    {
+      "target_role": "nvidia-vulkan-primary",
+      "overall_passed": true,
+      "adapter": {
+        "name": "Tesla V100-SXM2-32GB",
+        "vendor_id": "0x10de",
+        "device_id": "0x1db5",
+        "device_type": "DiscreteGpu",
+        "backend": "Vulkan",
+        "driver": "NVIDIA",
+        "driver_info": "550.163.01",
+        "min_subgroup_size": 32,
+        "max_subgroup_size": 32,
+        "features": {
+          "SHADER_INT64": true,
+          "SHADER_INT64_ATOMIC_ALL_OPS": true,
+          "SHADER_INT64_ATOMIC_MIN_MAX": true,
+          "SHADER_FLOAT32_ATOMIC": true,
+          "SHADER_F64": true,
+          "SUBGROUP": true
+        }
+      },
+      "gates": [
+        {
+          "id": 1,
+          "name": "Adapter & Feature Gate",
+          "passed": true,
+          "duration_ms": 0.002,
+          "summary": "backend=Vulkan, driver='NVIDIA (550.163.01)', subgroup=32..32, int64=true, u64_atomic_all=true, subgroup_feat=true",
+          "metrics": {
+          "backend": "Vulkan",
+          "device_name": "Tesla V100-SXM2-32GB",
+          "driver": "NVIDIA (550.163.01)",
+          "subgroup_size_limits": "32..32",
+          "SHADER_INT64": "true",
+          "SHADER_INT64_ATOMIC_ALL_OPS": "true",
+          "SUBGROUP": "true",
+          "SHADER_F64_optional": "true"
+          }
+        },
+        {
+          "id": 2,
+          "name": "High-Contention Fixed-Point Bit-Identity",
+          "passed": true,
+          "duration_ms": 40.966,
+          "summary": "pairs=102400, split_u32_ulp=0, native_u64=executed (ulp=0, cross_ulp=0), rel_err_vs_f64=1.700e-15",
+          "metrics": {
+          "num_pairs": "102400",
+          "num_atoms": "64",
+          "split_u32_max_ulp_vs_host_i64": "0",
+          "native_u64_status": "executed",
+          "native_u64_max_ulp_vs_host_i64": "0",
+          "native_vs_split_cross_ulp": "0",
+          "force_rel_l2_vs_host_f64": "1.700e-15",
+          "energy_rel_err_vs_host_f64": "1.009e-15"
+          }
+        },
+        {
+          "id": 3,
+          "name": "DF64 + Split-Coordinate FMA Contraction Guard",
+          "passed": true,
+          "duration_ms": 2108.988,
+          "summary": "steps=1000 @ 50nm (hardware-fma), coord_rel_err=5.338e-14, abs_rms_nm=4.623e-12, settle_rel_err=1.962e-12",
+          "metrics": {
+          "steps": "1000",
+          "molecules": "32",
+          "offset_nm": "50.0",
+          "two_prod_mode": "hardware-fma",
+          "coordinate_rel_err_vs_f64": "5.338e-14",
+          "abs_rms_err_nm_vs_f64": "4.623e-12",
+          "sub_angstrom_disp_rel_err_vs_f64": "1.083e-10",
+          "max_settle_constraint_rel_err": "1.962e-12"
+          }
+        },
+        {
+          "id": 4,
+          "name": "Subgroup Reduction & Shuffle Probe",
+          "passed": true,
+          "duration_ms": 2.984,
+          "summary": "runtime_subgroup_size=32 (8 sgs/wg), subgroupAdd_exact=true, subgroupShuffleXor_exact=true",
+          "metrics": {
+          "runtime_subgroup_size": "32",
+          "subgroups_per_256_workgroup": "8",
+          "subgroupAdd_u32_exact_match": "true",
+          "subgroupShuffleXor_u32_exact_match": "true",
+          "subgroupShuffleXor_f32_exact_match": "true",
+          "workgroup_vs_cpu_exact_match": "true"
+          }
+        },
+        {
+          "id": 5,
+          "name": "3D Stockham LUT FFT + i32 Charge-Spread Round-Trip",
+          "passed": true,
+          "duration_ms": 7.426,
+          "summary": "grid=42x40x36 (radices 2,3,4,5,7), i32_shuffle_ulp=0, fft_roundtrip_err=2.256e-7, e2e_vs_host_err=2.764e-6",
+          "metrics": {
+          "grid_dims": "42x40x36",
+          "num_charges": "4096",
+          "charge_spread_i32_shuffled_ulp": "0",
+          "fft_only_max_normalized_roundtrip_err": "2.256e-7",
+          "end_to_end_vs_host_normalized_err": "2.764e-6",
+          "forward_dc_abs_err": "2.980e-7"
+          }
+        }
+      ]
+    },
+    {
+      "target_role": "linux-lavapipe-software-vulkan",
+      "overall_passed": true,
+      "adapter": {
+        "name": "llvmpipe (LLVM 15.0.7, 256 bits)",
+        "vendor_id": "0x10005",
+        "device_id": "0x0000",
+        "device_type": "Cpu",
+        "backend": "Vulkan",
+        "driver": "llvmpipe",
+        "driver_info": "Mesa 23.2.1-1ubuntu3.1~22.04.4 (LLVM 15.0.7)",
+        "min_subgroup_size": 8,
+        "max_subgroup_size": 8,
+        "features": {
+          "SHADER_INT64": true,
+          "SHADER_INT64_ATOMIC_ALL_OPS": true,
+          "SHADER_INT64_ATOMIC_MIN_MAX": true,
+          "SHADER_FLOAT32_ATOMIC": true,
+          "SHADER_F64": true,
+          "SUBGROUP": true
+        }
+      },
+      "gates": [
+        {
+          "id": 1,
+          "name": "Adapter & Feature Gate",
+          "passed": true,
+          "duration_ms": 0.001,
+          "summary": "backend=Vulkan, driver='llvmpipe (Mesa 23.2.1-1ubuntu3.1~22.04.4 (LLVM 15.0.7))', subgroup=8..8, int64=true, u64_atomic_all=true, subgroup_feat=true",
+          "metrics": {
+          "backend": "Vulkan",
+          "device_name": "llvmpipe (LLVM 15.0.7, 256 bits)",
+          "driver": "llvmpipe (Mesa 23.2.1-1ubuntu3.1~22.04.4 (LLVM 15.0.7))",
+          "subgroup_size_limits": "8..8",
+          "SHADER_INT64": "true",
+          "SHADER_INT64_ATOMIC_ALL_OPS": "true",
+          "SUBGROUP": "true",
+          "SHADER_F64_optional": "true"
+          }
+        },
+        {
+          "id": 2,
+          "name": "High-Contention Fixed-Point Bit-Identity",
+          "passed": true,
+          "duration_ms": 42.728,
+          "summary": "pairs=102400, split_u32_ulp=0, native_u64=executed (ulp=0, cross_ulp=0), rel_err_vs_f64=1.700e-15",
+          "metrics": {
+          "num_pairs": "102400",
+          "num_atoms": "64",
+          "split_u32_max_ulp_vs_host_i64": "0",
+          "native_u64_status": "executed",
+          "native_u64_max_ulp_vs_host_i64": "0",
+          "native_vs_split_cross_ulp": "0",
+          "force_rel_l2_vs_host_f64": "1.700e-15",
+          "energy_rel_err_vs_host_f64": "1.009e-15"
+          }
+        },
+        {
+          "id": 3,
+          "name": "DF64 + Split-Coordinate FMA Contraction Guard",
+          "passed": true,
+          "duration_ms": 2343.694,
+          "summary": "steps=1000 @ 50nm (dekker-split-4097), coord_rel_err=4.878e-14, abs_rms_nm=4.225e-12, settle_rel_err=1.469e-12",
+          "metrics": {
+          "steps": "1000",
+          "molecules": "32",
+          "offset_nm": "50.0",
+          "two_prod_mode": "dekker-split-4097",
+          "coordinate_rel_err_vs_f64": "4.878e-14",
+          "abs_rms_err_nm_vs_f64": "4.225e-12",
+          "sub_angstrom_disp_rel_err_vs_f64": "9.896e-11",
+          "max_settle_constraint_rel_err": "1.469e-12"
+          }
+        },
+        {
+          "id": 4,
+          "name": "Subgroup Reduction & Shuffle Probe",
+          "passed": true,
+          "duration_ms": 10.952,
+          "summary": "runtime_subgroup_size=8 (32 sgs/wg), subgroupAdd_exact=true, subgroupShuffleXor_exact=true",
+          "metrics": {
+          "runtime_subgroup_size": "8",
+          "subgroups_per_256_workgroup": "32",
+          "subgroupAdd_u32_exact_match": "true",
+          "subgroupShuffleXor_u32_exact_match": "true",
+          "subgroupShuffleXor_f32_exact_match": "true",
+          "workgroup_vs_cpu_exact_match": "true"
+          }
+        },
+        {
+          "id": 5,
+          "name": "3D Stockham LUT FFT + i32 Charge-Spread Round-Trip",
+          "passed": true,
+          "duration_ms": 82.887,
+          "summary": "grid=42x40x36 (radices 2,3,4,5,7), i32_shuffle_ulp=0, fft_roundtrip_err=2.256e-7, e2e_vs_host_err=3.760e-7",
+          "metrics": {
+          "grid_dims": "42x40x36",
+          "num_charges": "4096",
+          "charge_spread_i32_shuffled_ulp": "0",
+          "fft_only_max_normalized_roundtrip_err": "2.256e-7",
+          "end_to_end_vs_host_normalized_err": "3.760e-7",
+          "forward_dc_abs_err": "7.749e-7"
+          }
+        }
+      ]
+    }
+  ]
+}

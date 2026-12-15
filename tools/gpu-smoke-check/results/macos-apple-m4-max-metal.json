@@ -1,0 +1,138 @@
+{
+  "host": {
+    "os": "macos",
+    "arch": "aarch64",
+    "hostname": "Matts-MacBook-Pro-4.local",
+    "wgpu_version": "31.0.1"
+  },
+  "all_passed": true,
+  "discovered_adapters": [
+    {
+      "name": "Apple M4 Max",
+      "vendor_id": "0x0000",
+      "device_id": "0x0000",
+      "device_type": "IntegratedGpu",
+      "backend": "Metal",
+      "driver": "",
+      "driver_info": "",
+      "min_subgroup_size": 4,
+      "max_subgroup_size": 64,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": false,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": true,
+        "SHADER_F64": false,
+        "SUBGROUP": true
+      }
+    }
+  ],
+  "evaluated_adapters": [
+    {
+      "target_role": "apple-metal-local",
+      "overall_passed": true,
+      "adapter": {
+        "name": "Apple M4 Max",
+        "vendor_id": "0x0000",
+        "device_id": "0x0000",
+        "device_type": "IntegratedGpu",
+        "backend": "Metal",
+        "driver": "",
+        "driver_info": "",
+        "min_subgroup_size": 4,
+        "max_subgroup_size": 64,
+        "features": {
+          "SHADER_INT64": true,
+          "SHADER_INT64_ATOMIC_ALL_OPS": false,
+          "SHADER_INT64_ATOMIC_MIN_MAX": true,
+          "SHADER_FLOAT32_ATOMIC": true,
+          "SHADER_F64": false,
+          "SUBGROUP": true
+        }
+      },
+      "gates": [
+        {
+          "id": 1,
+          "name": "Adapter & Feature Gate",
+          "passed": true,
+          "duration_ms": 0.028,
+          "summary": "backend=Metal, driver=' ()', subgroup=4..64, int64=true, u64_atomic_all=false, subgroup_feat=true",
+          "metrics": {
+          "backend": "Metal",
+          "device_name": "Apple M4 Max",
+          "driver": " ()",
+          "subgroup_size_limits": "4..64",
+          "SHADER_INT64": "true",
+          "SHADER_INT64_ATOMIC_ALL_OPS": "false",
+          "SUBGROUP": "true",
+          "SHADER_F64_optional": "false"
+          }
+        },
+        {
+          "id": 2,
+          "name": "High-Contention Fixed-Point Bit-Identity",
+          "passed": true,
+          "duration_ms": 10.244,
+          "summary": "pairs=102400, split_u32_ulp=0, native_u64=not-applicable-on-backend (ulp=0, cross_ulp=0), rel_err_vs_f64=1.700e-15",
+          "metrics": {
+          "num_pairs": "102400",
+          "num_atoms": "64",
+          "split_u32_max_ulp_vs_host_i64": "0",
+          "native_u64_status": "not-applicable-on-backend",
+          "native_u64_max_ulp_vs_host_i64": "0",
+          "native_vs_split_cross_ulp": "0",
+          "force_rel_l2_vs_host_f64": "1.700e-15",
+          "energy_rel_err_vs_host_f64": "1.009e-15"
+          }
+        },
+        {
+          "id": 3,
+          "name": "DF64 + Split-Coordinate FMA Contraction Guard",
+          "passed": true,
+          "duration_ms": 370.885,
+          "summary": "steps=1000 @ 50nm (hardware-fma), coord_rel_err=4.324e-14, abs_rms_nm=3.744e-12, settle_rel_err=2.003e-12",
+          "metrics": {
+          "steps": "1000",
+          "molecules": "32",
+          "offset_nm": "50.0",
+          "two_prod_mode": "hardware-fma",
+          "coordinate_rel_err_vs_f64": "4.324e-14",
+          "abs_rms_err_nm_vs_f64": "3.744e-12",
+          "sub_angstrom_disp_rel_err_vs_f64": "8.771e-11",
+          "max_settle_constraint_rel_err": "2.003e-12"
+          }
+        },
+        {
+          "id": 4,
+          "name": "Subgroup Reduction & Shuffle Probe",
+          "passed": true,
+          "duration_ms": 2.625,
+          "summary": "runtime_subgroup_size=32 (8 sgs/wg), subgroupAdd_exact=true, subgroupShuffleXor_exact=true",
+          "metrics": {
+          "runtime_subgroup_size": "32",
+          "subgroups_per_256_workgroup": "8",
+          "subgroupAdd_u32_exact_match": "true",
+          "subgroupShuffleXor_u32_exact_match": "true",
+          "subgroupShuffleXor_f32_exact_match": "true",
+          "workgroup_vs_cpu_exact_match": "true"
+          }
+        },
+        {
+          "id": 5,
+          "name": "3D Stockham LUT FFT + i32 Charge-Spread Round-Trip",
+          "passed": true,
+          "duration_ms": 3.710,
+          "summary": "grid=42x40x36 (radices 2,3,4,5,7), i32_shuffle_ulp=0, fft_roundtrip_err=1.504e-7, e2e_vs_host_err=3.911e-6",
+          "metrics": {
+          "grid_dims": "42x40x36",
+          "num_charges": "4096",
+          "charge_spread_i32_shuffled_ulp": "0",
+          "fft_only_max_normalized_roundtrip_err": "1.504e-7",
+          "end_to_end_vs_host_normalized_err": "3.911e-6",
+          "forward_dc_abs_err": "3.159e-6"
+          }
+        }
+      ]
+    }
+  ]
+}
