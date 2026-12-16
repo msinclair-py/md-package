@@ -55,7 +55,7 @@
           "id": 1,
           "name": "Adapter & Feature Gate",
           "passed": true,
-          "duration_ms": 0.028,
+          "duration_ms": 0.023,
           "summary": "backend=Metal, driver=' ()', subgroup=4..64, int64=true, u64_atomic_all=false, subgroup_feat=true",
           "metrics": {
           "backend": "Metal",
@@ -72,7 +72,7 @@
           "id": 2,
           "name": "High-Contention Fixed-Point Bit-Identity",
           "passed": true,
-          "duration_ms": 10.244,
+          "duration_ms": 10.212,
           "summary": "pairs=102400, split_u32_ulp=0, native_u64=not-applicable-on-backend (ulp=0, cross_ulp=0), rel_err_vs_f64=1.700e-15",
           "metrics": {
           "num_pairs": "102400",
@@ -87,15 +87,19 @@
         },
         {
           "id": 3,
-          "name": "DF64 + Split-Coordinate FMA Contraction Guard",
+          "name": "DF64 Contraction Guard & Startup Precision Self-Test",
           "passed": true,
-          "duration_ms": 370.885,
-          "summary": "steps=1000 @ 50nm (hardware-fma), coord_rel_err=4.324e-14, abs_rms_nm=3.744e-12, settle_rel_err=2.003e-12",
+          "duration_ms": 63.792,
+          "summary": "probe=PASS (hardware-fma, sum_err=0.00e0), steps=1000 @ 50nm, coord_rel_err=4.324e-14, abs_rms_nm=3.744e-12, settle_rel_err=2.003e-12",
           "metrics": {
+          "startup_probe_passed": "true",
+          "startup_probe_two_sum_rel_err": "0.000e0",
+          "startup_probe_fma_two_prod_rel_err": "0.000e0",
+          "startup_probe_dekker_two_prod_rel_err": "0.000e0",
+          "selected_two_prod_mode": "hardware-fma",
           "steps": "1000",
           "molecules": "32",
           "offset_nm": "50.0",
-          "two_prod_mode": "hardware-fma",
           "coordinate_rel_err_vs_f64": "4.324e-14",
           "abs_rms_err_nm_vs_f64": "3.744e-12",
           "sub_angstrom_disp_rel_err_vs_f64": "8.771e-11",
@@ -104,29 +108,30 @@
         },
         {
           "id": 4,
-          "name": "Subgroup Reduction & Shuffle Probe",
+          "name": "Subgroup Reduction, Shuffle & SubgroupSize Pinning Probe",
           "passed": true,
-          "duration_ms": 2.625,
-          "summary": "runtime_subgroup_size=32 (8 sgs/wg), subgroupAdd_exact=true, subgroupShuffleXor_exact=true",
+          "duration_ms": 3.159,
+          "summary": "modes=[default->runtime=32(8sgs)], IAdd_0ULP=true, FAdd_0ULP=true, ShuffleXor_0ULP=true",
           "metrics": {
-          "runtime_subgroup_size": "32",
-          "subgroups_per_256_workgroup": "8",
-          "subgroupAdd_u32_exact_match": "true",
-          "subgroupShuffleXor_u32_exact_match": "true",
-          "subgroupShuffleXor_f32_exact_match": "true",
-          "workgroup_vs_cpu_exact_match": "true"
+          "tested_subgroup_modes": "default->runtime=32(8sgs)",
+          "subgroupAdd_u32_exact_0ulp": "true",
+          "subgroupAdd_f32_exact_0ulp": "true",
+          "subgroupShuffleXor_u32_exact_0ulp": "true",
+          "subgroupShuffleXor_f32_exact_0ulp": "true",
+          "workgroup_vs_cpu_exact_0ulp": "true"
           }
         },
         {
           "id": 5,
           "name": "3D Stockham LUT FFT + i32 Charge-Spread Round-Trip",
           "passed": true,
-          "duration_ms": 3.710,
+          "duration_ms": 327.904,
           "summary": "grid=42x40x36 (radices 2,3,4,5,7), i32_shuffle_ulp=0, fft_roundtrip_err=1.504e-7, e2e_vs_host_err=3.911e-6",
           "metrics": {
           "grid_dims": "42x40x36",
           "num_charges": "4096",
           "charge_spread_i32_shuffled_ulp": "0",
+          "charge_spread_i32_vs_host_max_ulp": "26",
           "fft_only_max_normalized_roundtrip_err": "1.504e-7",
           "end_to_end_vs_host_normalized_err": "3.911e-6",
           "forward_dc_abs_err": "3.159e-6"

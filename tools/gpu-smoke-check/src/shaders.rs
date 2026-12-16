@@ -272,7 +272,49 @@ fn df64v3_normalize(v: Df64Vec3, zm: u32) -> Df64Vec3 {
 }
 "#;
 
-/// Gate 3: Stiff 3D harmonic oscillator + analytic `SETTLE` position & velocity projection
+/// Gate 3A: 1-element device-initialization `df64` precision micro-probe.
+/// Detects fast-math `two_sum` algebraic contraction (`(a + b) - a -> b`) and verifies whether
+/// `two_prod` preserves the low-order 24-bit product tail (allowing automatic fallback from
+/// `hardware-fma` to `dekker-split-4097` if a driver lowers `fma()` to unfused `a * b + c`).
+pub fn compose_df64_micro_probe_wgsl(use_dekker_no_fma: bool) -> String {
+    let two_prod_impl = if use_dekker_no_fma {
+        TWO_PROD_DEKKER_WGSL
+    } else {
+        TWO_PROD_FMA_WGSL
+    };
+    let df64_prelude = DF64_CORE_WGSL.replace("fn df64_add", &format!("{two_prod_impl}\nfn df64_add"));
+    format!(
+        r#"
+{df64_prelude}
+
+struct Df64ProbeParams {{
+    a_sum: f32,
+    b_sum: f32,
+    a_prod: f32,
+    b_prod: f32,
+    zero_mask: u32,
+    _pad0: u32,
+    _pad1: u32,
+    _pad2: u32,
+}}
+
+@group(0) @binding(0) var<uniform> params: Df64ProbeParams;
+@group(0) @binding(1) var<storage, read_write> probe_out: array<vec4<f32>>;
+
+@compute @workgroup_size(1)
+fn main(@builtin(global_invocation_id) gid: vec3<u32>) {{
+    if (gid.x > 0u) {{
+        return;
+    }}
+    let s: vec2<f32> = two_sum(params.a_sum, params.b_sum, params.zero_mask);
+    let p: vec2<f32> = two_prod(params.a_prod, params.b_prod, params.zero_mask);
+    probe_out[0] = vec4<f32>(s.x, s.y, p.x, p.y);
+}}
+"#
+    )
+}
+
+/// Gate 3B: Stiff 3D harmonic oscillator + analytic `SETTLE` position & velocity projection
 /// in `DF64` at a 50 nm split-coordinate (`posq` + `posq_correction`) offset.
 /// Hardware GPUs use `fma(a, b, -p)` (`use_dekker_no_fma = false`), while software Vulkan
 /// (`lavapipe`) uses Veltkamp-Dekker 12-bit splitting (`use_dekker_no_fma = true`).
@@ -601,8 +643,10 @@ pub fn compose_subgroup_probe_wgsl() -> String {
 @group(0) @binding(3) var<storage, read_write> out_sg_xor_u32: array<u32>;
 @group(0) @binding(4) var<storage, read_write> out_sg_xor_f32: array<f32>;
 @group(0) @binding(5) var<storage, read_write> out_meta: array<u32>;
+@group(0) @binding(6) var<storage, read_write> out_sg_add_f32: array<f32>;
 
 var<workgroup> partial_add_u32: array<u32, 64>;
+var<workgroup> partial_add_f32: array<f32, 64>;
 var<workgroup> partial_xor_u32: array<u32, 64>;
 var<workgroup> partial_xor_f32: array<f32, 64>;
 
@@ -617,13 +661,14 @@ fn main(
     let u_val: u32 = input_u32[gid.x];
     let f_val: f32 = input_f32[gid.x];
 
-    // 1. Hardware subgroupAdd reduction
+    // 1. Hardware subgroupAdd reductions (OpGroupNonUniformIAdd & OpGroupNonUniformFAdd)
     let sg_sum_add: u32 = subgroupAdd(u_val);
+    let sg_sum_add_f: f32 = subgroupAdd(f_val);
 
-    // 2. Dynamic butterfly reduction via subgroupShuffleXor in uniform control flow
+    // 2. Dynamic butterfly reduction via subgroupShuffleXor in uniform control flow (supports SIMD4..SIMD256)
     var xor_u: u32 = u_val;
     var xor_f: f32 = f_val;
-    for (var bit: u32 = 0u; bit < 6u; bit = bit + 1u) {
+    for (var bit: u32 = 0u; bit < 8u; bit = bit + 1u) {
         let step: u32 = 1u << bit;
         let mask: u32 = select(0u, step, step < sg_size);
         let partner_u: u32 = subgroupShuffleXor(xor_u, mask);
@@ -638,6 +683,7 @@ fn main(
     let num_sgs: u32 = 256u / sg_size;
     if (sg_lane == 0u) {
         partial_add_u32[sg_id] = sg_sum_add;
+        partial_add_f32[sg_id] = sg_sum_add_f;
         partial_xor_u32[sg_id] = xor_u;
         partial_xor_f32[sg_id] = xor_f;
     }
@@ -645,14 +691,17 @@ fn main(
 
     if (lid.x == 0u) {
         var total_add: u32 = 0u;
+        var total_add_f: f32 = 0.0;
         var total_xor_u: u32 = 0u;
         var total_xor_f: f32 = 0.0;
         for (var s: u32 = 0u; s < num_sgs; s = s + 1u) {
             total_add = total_add + partial_add_u32[s];
+            total_add_f = total_add_f + partial_add_f32[s];
             total_xor_u = total_xor_u + partial_xor_u32[s];
             total_xor_f = total_xor_f + partial_xor_f32[s];
         }
         out_sg_add_u32[wid.x] = total_add;
+        out_sg_add_f32[wid.x] = total_add_f;
         out_sg_xor_u32[wid.x] = total_xor_u;
         out_sg_xor_f32[wid.x] = total_xor_f;
         if (wid.x == 0u) {
@@ -844,24 +893,24 @@ fn cmul_dir_i(v: vec2<f32>, dir: f32) -> vec2<f32> {
     return vec2<f32>(-dir * v.y, dir * v.x);
 }
 
-fn load_stage_input(use_b: bool, idx: u32) -> vec2<f32> {
-    if (use_b) {
+fn load_stage_input(use_b: u32, idx: u32) -> vec2<f32> {
+    if (use_b != 0u) {
         return wg_b[idx];
     }
     return wg_a[idx];
 }
 
-fn store_stage_output(to_b: bool, idx: u32, val: vec2<f32>) {
-    if (to_b) {
+fn store_stage_output(to_b: u32, idx: u32, val: vec2<f32>) {
+    if (to_b != 0u) {
         wg_b[idx] = val;
     } else {
         wg_a[idx] = val;
     }
 }
 
-fn apply_twiddle(val: vec2<f32>, lut_idx: u32, inverse: bool) -> vec2<f32> {
+fn apply_twiddle(val: vec2<f32>, lut_idx: u32, direction: i32) -> vec2<f32> {
     let w: vec2<f32> = twiddle_lut[lut_idx];
-    if (inverse) {
+    if (direction > 0) {
         return cmul_conj_b(val, w);
     }
     return cmul(val, w);
@@ -883,10 +932,10 @@ const C7_S2: f32 = 0.9749279121818236;   // sin(4*pi/7)
 const C7_C3: f32 = -0.9009688679024191;  // cos(6*pi/7)
 const C7_S3: f32 = 0.4338837391175581;   // sin(6*pi/7)
 
-fn run_stockham_c2c(tid: u32) -> bool {
-    let dir_f: f32 = f32(params.direction);
-    let inverse: bool = params.direction > 0;
-    var in_b: bool = false;
+fn run_stockham_c2c(tid: u32) -> u32 {
+    let dir_i: i32 = params.direction;
+    let dir_f: f32 = f32(dir_i);
+    var in_b: u32 = 0u;
 
     for (var s: u32 = 0u; s < params.num_stages; s = s + 1u) {
         let st: vec4<u32> = params.stages[s];
@@ -895,7 +944,7 @@ fn run_stockham_c2c(tid: u32) -> bool {
         let q_rem: u32 = st.z;
         let lut_off: u32 = st.w;
         let items: u32 = q_rem * l_sub;
-        let out_b: bool = !in_b;
+        let out_b: u32 = 1u - in_b;
 
         if (tid < items) {
             let q: u32 = tid / l_sub;
@@ -905,7 +954,7 @@ fn run_stockham_c2c(tid: u32) -> bool {
             if (radix == 2u) {
                 var a1: vec2<f32> = load_stage_input(in_b, (q_rem + q) * l_sub + k);
                 if (k > 0u) {
-                    a1 = apply_twiddle(a1, lut_off + k, inverse);
+                    a1 = apply_twiddle(a1, lut_off + k, dir_i);
                 }
                 store_stage_output(out_b, (q * 2u + 0u) * l_sub + k, a0 + a1);
                 store_stage_output(out_b, (q * 2u + 1u) * l_sub + k, a0 - a1);
@@ -913,8 +962,8 @@ fn run_stockham_c2c(tid: u32) -> bool {
                 var a1: vec2<f32> = load_stage_input(in_b, (q_rem + q) * l_sub + k);
                 var a2: vec2<f32> = load_stage_input(in_b, (2u * q_rem + q) * l_sub + k);
                 if (k > 0u) {
-                    a1 = apply_twiddle(a1, lut_off + k, inverse);
-                    a2 = apply_twiddle(a2, lut_off + l_sub + k, inverse);
+                    a1 = apply_twiddle(a1, lut_off + k, dir_i);
+                    a2 = apply_twiddle(a2, lut_off + l_sub + k, dir_i);
                 }
                 let s12: vec2<f32> = a1 + a2;
                 let d12: vec2<f32> = cmul_dir_i(a1 - a2, dir_f * C3_SIN);
@@ -927,9 +976,9 @@ fn run_stockham_c2c(tid: u32) -> bool {
                 var a2: vec2<f32> = load_stage_input(in_b, (2u * q_rem + q) * l_sub + k);
                 var a3: vec2<f32> = load_stage_input(in_b, (3u * q_rem + q) * l_sub + k);
                 if (k > 0u) {
-                    a1 = apply_twiddle(a1, lut_off + k, inverse);
-                    a2 = apply_twiddle(a2, lut_off + l_sub + k, inverse);
-                    a3 = apply_twiddle(a3, lut_off + 2u * l_sub + k, inverse);
+                    a1 = apply_twiddle(a1, lut_off + k, dir_i);
+                    a2 = apply_twiddle(a2, lut_off + l_sub + k, dir_i);
+                    a3 = apply_twiddle(a3, lut_off + 2u * l_sub + k, dir_i);
                 }
                 let t0: vec2<f32> = a0 + a2;
                 let t1: vec2<f32> = a0 - a2;
@@ -945,10 +994,10 @@ fn run_stockham_c2c(tid: u32) -> bool {
                 var a3: vec2<f32> = load_stage_input(in_b, (3u * q_rem + q) * l_sub + k);
                 var a4: vec2<f32> = load_stage_input(in_b, (4u * q_rem + q) * l_sub + k);
                 if (k > 0u) {
-                    a1 = apply_twiddle(a1, lut_off + k, inverse);
-                    a2 = apply_twiddle(a2, lut_off + l_sub + k, inverse);
-                    a3 = apply_twiddle(a3, lut_off + 2u * l_sub + k, inverse);
-                    a4 = apply_twiddle(a4, lut_off + 3u * l_sub + k, inverse);
+                    a1 = apply_twiddle(a1, lut_off + k, dir_i);
+                    a2 = apply_twiddle(a2, lut_off + l_sub + k, dir_i);
+                    a3 = apply_twiddle(a3, lut_off + 2u * l_sub + k, dir_i);
+                    a4 = apply_twiddle(a4, lut_off + 3u * l_sub + k, dir_i);
                 }
                 let s1: vec2<f32> = a1 + a4;
                 let s2: vec2<f32> = a2 + a3;
@@ -974,12 +1023,12 @@ fn run_stockham_c2c(tid: u32) -> bool {
                 var a5: vec2<f32> = load_stage_input(in_b, (5u * q_rem + q) * l_sub + k);
                 var a6: vec2<f32> = load_stage_input(in_b, (6u * q_rem + q) * l_sub + k);
                 if (k > 0u) {
-                    a1 = apply_twiddle(a1, lut_off + k, inverse);
-                    a2 = apply_twiddle(a2, lut_off + l_sub + k, inverse);
-                    a3 = apply_twiddle(a3, lut_off + 2u * l_sub + k, inverse);
-                    a4 = apply_twiddle(a4, lut_off + 3u * l_sub + k, inverse);
-                    a5 = apply_twiddle(a5, lut_off + 4u * l_sub + k, inverse);
-                    a6 = apply_twiddle(a6, lut_off + 5u * l_sub + k, inverse);
+                    a1 = apply_twiddle(a1, lut_off + k, dir_i);
+                    a2 = apply_twiddle(a2, lut_off + l_sub + k, dir_i);
+                    a3 = apply_twiddle(a3, lut_off + 2u * l_sub + k, dir_i);
+                    a4 = apply_twiddle(a4, lut_off + 3u * l_sub + k, dir_i);
+                    a5 = apply_twiddle(a5, lut_off + 4u * l_sub + k, dir_i);
+                    a6 = apply_twiddle(a6, lut_off + 5u * l_sub + k, dir_i);
                 }
                 let s1: vec2<f32> = a1 + a6;
                 let s2: vec2<f32> = a2 + a5;
@@ -1014,9 +1063,6 @@ fn run_stockham_c2c(tid: u32) -> bool {
 @compute @workgroup_size(64)
 fn fft_r2c_z(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid: vec3<u32>) {
     let pencil: u32 = wid.x;
-    if (pencil >= params.num_pencils) {
-        return;
-    }
     let m: u32 = params.length; // Nz / 2 = 18
     let tid: u32 = lid.x;
     let real_base: u32 = pencil * (2u * m);
@@ -1026,7 +1072,7 @@ fn fft_r2c_z(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id
     }
     workgroupBarrier();
 
-    let final_b: bool = run_stockham_c2c(tid);
+    let final_b: u32 = run_stockham_c2c(tid);
 
     let out_base: u32 = pencil * params.dim_z_complex;
     if (tid == 0u) {
@@ -1049,9 +1095,6 @@ fn fft_r2c_z(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id
 @compute @workgroup_size(64)
 fn fft_c2c_pencil(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid: vec3<u32>) {
     let pencil: u32 = wid.x;
-    if (pencil >= params.num_pencils) {
-        return;
-    }
     let n: u32 = params.length;
     let tid: u32 = lid.x;
     let zc: u32 = params.dim_z_complex;
@@ -1073,7 +1116,7 @@ fn fft_c2c_pencil(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocati
     }
     workgroupBarrier();
 
-    let final_b: bool = run_stockham_c2c(tid);
+    let final_b: u32 = run_stockham_c2c(tid);
 
     if (tid < n) {
         var g_idx: u32 = 0u;
@@ -1093,9 +1136,6 @@ fn fft_c2c_pencil(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocati
 @compute @workgroup_size(64)
 fn fft_c2r_z(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid: vec3<u32>) {
     let pencil: u32 = wid.x;
-    if (pencil >= params.num_pencils) {
-        return;
-    }
     let m: u32 = params.length; // Nz / 2 = 18
     let tid: u32 = lid.x;
     let in_base: u32 = pencil * params.dim_z_complex;
@@ -1112,7 +1152,7 @@ fn fft_c2r_z(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id
     }
     workgroupBarrier();
 
-    let final_b: bool = run_stockham_c2c(tid);
+    let final_b: u32 = run_stockham_c2c(tid);
 
     let out_base: u32 = pencil * (2u * m);
     if (tid < m) {

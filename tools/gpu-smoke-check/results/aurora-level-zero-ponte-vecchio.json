@@ -1,0 +1,361 @@
+{
+  "host": {
+    "os": "linux",
+    "arch": "x86_64",
+    "hostname": "x4111c7s3b0n0",
+    "wgpu_version": "31.0.1"
+  },
+  "all_passed": true,
+  "discovered_adapters": [
+    {
+      "name": "Intel(R) Data Center GPU Max 1550",
+      "vendor_id": "0x8086",
+      "device_id": "0x0bd6",
+      "device_type": "DiscreteGpu",
+      "backend": "LevelZero",
+      "driver": "Intel Level Zero 17007402",
+      "driver_info": "API 1.6, SPIR-V 1.3, tile #0 (uuid=213074ac31c2)",
+      "min_subgroup_size": 16,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": false,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Intel(R) Data Center GPU Max 1550",
+      "vendor_id": "0x8086",
+      "device_id": "0x0bd6",
+      "device_type": "DiscreteGpu",
+      "backend": "LevelZero",
+      "driver": "Intel Level Zero 17007402",
+      "driver_info": "API 1.6, SPIR-V 1.3, tile #1 (uuid=213074ac31c2)",
+      "min_subgroup_size": 16,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": false,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Intel(R) Data Center GPU Max 1550",
+      "vendor_id": "0x8086",
+      "device_id": "0x0bd6",
+      "device_type": "DiscreteGpu",
+      "backend": "LevelZero",
+      "driver": "Intel Level Zero 17007402",
+      "driver_info": "API 1.6, SPIR-V 1.3, tile #2 (uuid=a31fc89f6d6e)",
+      "min_subgroup_size": 16,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": false,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Intel(R) Data Center GPU Max 1550",
+      "vendor_id": "0x8086",
+      "device_id": "0x0bd6",
+      "device_type": "DiscreteGpu",
+      "backend": "LevelZero",
+      "driver": "Intel Level Zero 17007402",
+      "driver_info": "API 1.6, SPIR-V 1.3, tile #3 (uuid=a31fc89f6d6e)",
+      "min_subgroup_size": 16,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": false,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Intel(R) Data Center GPU Max 1550",
+      "vendor_id": "0x8086",
+      "device_id": "0x0bd6",
+      "device_type": "DiscreteGpu",
+      "backend": "LevelZero",
+      "driver": "Intel Level Zero 17007402",
+      "driver_info": "API 1.6, SPIR-V 1.3, tile #4 (uuid=d31ece2094fe)",
+      "min_subgroup_size": 16,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": false,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Intel(R) Data Center GPU Max 1550",
+      "vendor_id": "0x8086",
+      "device_id": "0x0bd6",
+      "device_type": "DiscreteGpu",
+      "backend": "LevelZero",
+      "driver": "Intel Level Zero 17007402",
+      "driver_info": "API 1.6, SPIR-V 1.3, tile #5 (uuid=d31ece2094fe)",
+      "min_subgroup_size": 16,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": false,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Intel(R) Data Center GPU Max 1550",
+      "vendor_id": "0x8086",
+      "device_id": "0x0bd6",
+      "device_type": "DiscreteGpu",
+      "backend": "LevelZero",
+      "driver": "Intel Level Zero 17007402",
+      "driver_info": "API 1.6, SPIR-V 1.3, tile #6 (uuid=37fb60c993e1)",
+      "min_subgroup_size": 16,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": false,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Intel(R) Data Center GPU Max 1550",
+      "vendor_id": "0x8086",
+      "device_id": "0x0bd6",
+      "device_type": "DiscreteGpu",
+      "backend": "LevelZero",
+      "driver": "Intel Level Zero 17007402",
+      "driver_info": "API 1.6, SPIR-V 1.3, tile #7 (uuid=37fb60c993e1)",
+      "min_subgroup_size": 16,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": false,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Intel(R) Data Center GPU Max 1550",
+      "vendor_id": "0x8086",
+      "device_id": "0x0bd6",
+      "device_type": "DiscreteGpu",
+      "backend": "LevelZero",
+      "driver": "Intel Level Zero 17007402",
+      "driver_info": "API 1.6, SPIR-V 1.3, tile #8 (uuid=ab3ff4ef67da)",
+      "min_subgroup_size": 16,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": false,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Intel(R) Data Center GPU Max 1550",
+      "vendor_id": "0x8086",
+      "device_id": "0x0bd6",
+      "device_type": "DiscreteGpu",
+      "backend": "LevelZero",
+      "driver": "Intel Level Zero 17007402",
+      "driver_info": "API 1.6, SPIR-V 1.3, tile #9 (uuid=ab3ff4ef67da)",
+      "min_subgroup_size": 16,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": false,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Intel(R) Data Center GPU Max 1550",
+      "vendor_id": "0x8086",
+      "device_id": "0x0bd6",
+      "device_type": "DiscreteGpu",
+      "backend": "LevelZero",
+      "driver": "Intel Level Zero 17007402",
+      "driver_info": "API 1.6, SPIR-V 1.3, tile #10 (uuid=f6f951048657)",
+      "min_subgroup_size": 16,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": false,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    },
+    {
+      "name": "Intel(R) Data Center GPU Max 1550",
+      "vendor_id": "0x8086",
+      "device_id": "0x0bd6",
+      "device_type": "DiscreteGpu",
+      "backend": "LevelZero",
+      "driver": "Intel Level Zero 17007402",
+      "driver_info": "API 1.6, SPIR-V 1.3, tile #11 (uuid=f6f951048657)",
+      "min_subgroup_size": 16,
+      "max_subgroup_size": 32,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": false,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    }
+  ],
+  "evaluated_adapters": [
+    {
+      "target_role": "intel-level-zero-primary",
+      "overall_passed": true,
+      "adapter": {
+        "name": "Intel(R) Data Center GPU Max 1550",
+        "vendor_id": "0x8086",
+        "device_id": "0x0bd6",
+        "device_type": "DiscreteGpu",
+        "backend": "LevelZero",
+        "driver": "Intel Level Zero 17007402",
+        "driver_info": "API 1.6, SPIR-V 1.3, tile #0 (uuid=213074ac31c2)",
+        "min_subgroup_size": 16,
+        "max_subgroup_size": 32,
+        "features": {
+          "SHADER_INT64": true,
+          "SHADER_INT64_ATOMIC_ALL_OPS": true,
+          "SHADER_INT64_ATOMIC_MIN_MAX": true,
+          "SHADER_FLOAT32_ATOMIC": false,
+          "SHADER_F64": true,
+          "SUBGROUP": true
+        }
+      },
+      "gates": [
+        {
+          "id": 1,
+          "name": "Level Zero Adapter, Single-Tile Affinity & Feature Gate",
+          "passed": true,
+          "duration_ms": 241.392,
+          "summary": "LevelZero API 1.6, driver=17007402, tiles_visible=12, bound_tile=#0 (uuid=213074ac31c2), queue=immediate-in-order-async, sg=[16,32], u64_atomics=true, affinity_mask=true",
+          "metrics": {
+          "backend": "LevelZero (libze_loader.so.1)",
+          "device_name": "Intel(R) Data Center GPU Max 1550",
+          "pci_id": "0x8086:0x0bd6",
+          "level_zero_api_version": "1.6",
+          "driver_version": "17007402",
+          "spirv_version_supported": "1.3",
+          "physical_eu_simd_width": "16",
+          "supported_subgroup_widths": "16,32",
+          "visible_leaf_tiles": "12",
+          "selected_device_index": "0",
+          "selected_tile_uuid": "213074ac31c2ac130000000000000001",
+          "immediate_command_list_mode": "immediate-in-order-async",
+          "explicit_device_index_affinity": "verified (tile #0 uuid=213074ac31c2 != tile #1 uuid=213074ac31c2)",
+          "ze_affinity_mask_isolation": "verified (ZE_AFFINITY_MASK=1 -> 1 tile matching uuid=213074ac31c2)",
+          "spirv_val_validation": "SPIRV-Tools 2026.4 2026.4, 2 (12/12 modules valid)",
+          "ZE_DEVICE_MODULE_FLAG_INT64_ATOMICS": "true",
+          "ZE_DEVICE_MODULE_FLAG_FP64_optional": "true"
+          }
+        },
+        {
+          "id": 2,
+          "name": "High-Contention Fixed-Point Bit-Identity",
+          "passed": true,
+          "duration_ms": 116.367,
+          "summary": "pairs=102400, split_u32_ulp=0, native_u64=executed (ulp=0, cross_ulp=0), rel_err_vs_f64=1.700e-15",
+          "metrics": {
+          "num_pairs": "102400",
+          "num_atoms": "64",
+          "split_u32_max_ulp_vs_host_i64": "0",
+          "native_u64_status": "executed",
+          "native_u64_max_ulp_vs_host_i64": "0",
+          "native_vs_split_cross_ulp": "0",
+          "force_rel_l2_vs_host_f64": "1.700e-15",
+          "energy_rel_err_vs_host_f64": "1.009e-15"
+          }
+        },
+        {
+          "id": 3,
+          "name": "DF64 Contraction Guard & Startup Precision Self-Test",
+          "passed": true,
+          "duration_ms": 2455.676,
+          "summary": "probe=PASS (hardware-fma, sum_err=0.00e0), steps=1000 @ 50nm, coord_rel_err=3.676e-14, abs_rms_nm=3.183e-12, settle_rel_err=1.906e-12",
+          "metrics": {
+          "startup_probe_passed": "true",
+          "startup_probe_two_sum_rel_err": "0.000e0",
+          "startup_probe_fma_two_prod_rel_err": "0.000e0",
+          "startup_probe_dekker_two_prod_rel_err": "0.000e0",
+          "selected_two_prod_mode": "hardware-fma",
+          "steps": "1000",
+          "molecules": "32",
+          "offset_nm": "50.0",
+          "coordinate_rel_err_vs_f64": "3.676e-14",
+          "abs_rms_err_nm_vs_f64": "3.183e-12",
+          "sub_angstrom_disp_rel_err_vs_f64": "7.456e-11",
+          "max_settle_constraint_rel_err": "1.906e-12"
+          }
+        },
+        {
+          "id": 4,
+          "name": "Subgroup Reduction, Shuffle & SubgroupSize Pinning Probe",
+          "passed": true,
+          "duration_ms": 139.961,
+          "summary": "modes=[pinned(16)->runtime=16(16sgs), pinned(32)->runtime=32(8sgs)], IAdd_0ULP=true, FAdd_0ULP=true, ShuffleXor_0ULP=true",
+          "metrics": {
+          "tested_subgroup_modes": "pinned(16)->runtime=16(16sgs), pinned(32)->runtime=32(8sgs)",
+          "subgroupAdd_u32_exact_0ulp": "true",
+          "subgroupAdd_f32_exact_0ulp": "true",
+          "subgroupShuffleXor_u32_exact_0ulp": "true",
+          "subgroupShuffleXor_f32_exact_0ulp": "true",
+          "workgroup_vs_cpu_exact_0ulp": "true"
+          }
+        },
+        {
+          "id": 5,
+          "name": "3D Stockham LUT FFT + i32 Charge-Spread Round-Trip",
+          "passed": true,
+          "duration_ms": 779.671,
+          "summary": "grid=42x40x36 (radices 2,3,4,5,7), i32_shuffle_ulp=0, fft_roundtrip_err=1.504e-7, e2e_vs_host_err=2.689e-6",
+          "metrics": {
+          "grid_dims": "42x40x36",
+          "num_charges": "4096",
+          "charge_spread_i32_shuffled_ulp": "0",
+          "charge_spread_i32_vs_host_max_ulp": "18",
+          "fft_only_max_normalized_roundtrip_err": "1.504e-7",
+          "end_to_end_vs_host_normalized_err": "2.689e-6",
+          "forward_dc_abs_err": "2.086e-6"
+          }
+        }
+      ]
+    }
+  ]
+}

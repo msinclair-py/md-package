@@ -7,8 +7,8 @@ license = "MIT"
 
 [dependencies]
 bytemuck = "1.21"
-pollster = "0.4"
-wgpu = { version = "31.0.1", default-features = false, features = ["std", "wgpu-core", "metal", "vulkan", "wgsl"] }
-
-[dev-dependencies]
+libloading = "0.8"
 naga = { version = "31", features = ["wgsl-in", "spv-out", "msl-out"] }
+pollster = "0.4"
+spirv = "0.4"
+wgpu = { version = "31.0.1", default-features = false, features = ["std", "wgpu-core", "metal", "vulkan", "wgsl"] }

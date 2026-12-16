@@ -209,8 +209,10 @@ name = "gpu-smoke-check"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
+ "libloading",
  "naga",
  "pollster",
+ "spirv",
  "wgpu",
 ]
 

@@ -1,0 +1,142 @@
+{
+  "host": {
+    "os": "linux",
+    "arch": "x86_64",
+    "hostname": "aurora-uan-0009",
+    "wgpu_version": "31.0.1"
+  },
+  "all_passed": true,
+  "discovered_adapters": [
+    {
+      "name": "Intel(R) Xeon(R) Gold 5320 CPU @ 2.20GHz",
+      "vendor_id": "0x8086",
+      "device_id": "0x0000",
+      "device_type": "Cpu",
+      "backend": "OpenCL-SPIRV-IL",
+      "driver": "Intel(R) OpenCL 2026.21.6.0.17_160000",
+      "driver_info": "OpenCL 3.0 (Build 0) | IL: SPIR-V_1.0 SPIR-V_1.1 SPIR-V_1.2 SPIR-V_1.3 SPIR-V_1.4",
+      "min_subgroup_size": 8,
+      "max_subgroup_size": 64,
+      "features": {
+        "SHADER_INT64": true,
+        "SHADER_INT64_ATOMIC_ALL_OPS": true,
+        "SHADER_INT64_ATOMIC_MIN_MAX": true,
+        "SHADER_FLOAT32_ATOMIC": true,
+        "SHADER_F64": true,
+        "SUBGROUP": true
+      }
+    }
+  ],
+  "evaluated_adapters": [
+    {
+      "target_role": "linux-pocl-spirv-il-ci",
+      "overall_passed": true,
+      "adapter": {
+        "name": "Intel(R) Xeon(R) Gold 5320 CPU @ 2.20GHz",
+        "vendor_id": "0x8086",
+        "device_id": "0x0000",
+        "device_type": "Cpu",
+        "backend": "OpenCL-SPIRV-IL",
+        "driver": "Intel(R) OpenCL 2026.21.6.0.17_160000",
+        "driver_info": "OpenCL 3.0 (Build 0) | IL: SPIR-V_1.0 SPIR-V_1.1 SPIR-V_1.2 SPIR-V_1.3 SPIR-V_1.4",
+        "min_subgroup_size": 8,
+        "max_subgroup_size": 64,
+        "features": {
+          "SHADER_INT64": true,
+          "SHADER_INT64_ATOMIC_ALL_OPS": true,
+          "SHADER_INT64_ATOMIC_MIN_MAX": true,
+          "SHADER_FLOAT32_ATOMIC": true,
+          "SHADER_F64": true,
+          "SUBGROUP": true
+        }
+      },
+      "gates": [
+        {
+          "id": 1,
+          "name": "OpenCL SPIR-V IL & spirv-val CI Gate",
+          "passed": true,
+          "duration_ms": 1082.310,
+          "summary": "OpenCL-SPIRV-IL platform='OpenCL 3.0 LINUX', il='SPIR-V_1.0 SPIR-V_1.1 SPIR-V_1.2 SPIR-V_1.3 SPIR-V_1.4', u64_atomics=true, subgroups=true, spirv_val='SPIRV-Tools 2026.4 2026.4, 2 (12/12 modules valid)'",
+          "metrics": {
+          "backend": "OpenCL-SPIRV-IL (clCreateProgramWithIL)",
+          "device_name": "Intel(R) Xeon(R) Gold 5320 CPU @ 2.20GHz",
+          "platform_version": "OpenCL 3.0 LINUX",
+          "il_version": "SPIR-V_1.0 SPIR-V_1.1 SPIR-V_1.2 SPIR-V_1.3 SPIR-V_1.4",
+          "spirv_val_validation": "SPIRV-Tools 2026.4 2026.4, 2 (12/12 modules valid)",
+          "cl_khr_int64_base_atomics": "true",
+          "cl_khr_subgroups": "true"
+          }
+        },
+        {
+          "id": 2,
+          "name": "High-Contention Fixed-Point Bit-Identity",
+          "passed": true,
+          "duration_ms": 413.930,
+          "summary": "pairs=102400, split_u32_ulp=0, native_u64=executed (ulp=0, cross_ulp=0), rel_err_vs_f64=1.700e-15",
+          "metrics": {
+          "num_pairs": "102400",
+          "num_atoms": "64",
+          "split_u32_max_ulp_vs_host_i64": "0",
+          "native_u64_status": "executed",
+          "native_u64_max_ulp_vs_host_i64": "0",
+          "native_vs_split_cross_ulp": "0",
+          "force_rel_l2_vs_host_f64": "1.700e-15",
+          "energy_rel_err_vs_host_f64": "1.009e-15"
+          }
+        },
+        {
+          "id": 3,
+          "name": "DF64 Contraction Guard & Startup Precision Self-Test",
+          "passed": true,
+          "duration_ms": 4465.594,
+          "summary": "probe=PASS (dekker-split-4097, sum_err=0.00e0), steps=1000 @ 50nm, coord_rel_err=4.878e-14, abs_rms_nm=4.225e-12, settle_rel_err=1.469e-12",
+          "metrics": {
+          "startup_probe_passed": "true",
+          "startup_probe_two_sum_rel_err": "0.000e0",
+          "startup_probe_fma_two_prod_rel_err": "0.000e0",
+          "startup_probe_dekker_two_prod_rel_err": "0.000e0",
+          "selected_two_prod_mode": "dekker-split-4097",
+          "steps": "1000",
+          "molecules": "32",
+          "offset_nm": "50.0",
+          "coordinate_rel_err_vs_f64": "4.878e-14",
+          "abs_rms_err_nm_vs_f64": "4.225e-12",
+          "sub_angstrom_disp_rel_err_vs_f64": "9.896e-11",
+          "max_settle_constraint_rel_err": "1.469e-12"
+          }
+        },
+        {
+          "id": 4,
+          "name": "Subgroup Reduction, Shuffle & SubgroupSize Pinning Probe",
+          "passed": true,
+          "duration_ms": 550.354,
+          "summary": "modes=[default->runtime=16(16sgs), pinned(16)->runtime=16(16sgs), pinned(32)->runtime=32(8sgs)], IAdd_0ULP=true, FAdd_0ULP=true, ShuffleXor_0ULP=true",
+          "metrics": {
+          "tested_subgroup_modes": "default->runtime=16(16sgs), pinned(16)->runtime=16(16sgs), pinned(32)->runtime=32(8sgs)",
+          "subgroupAdd_u32_exact_0ulp": "true",
+          "subgroupAdd_f32_exact_0ulp": "true",
+          "subgroupShuffleXor_u32_exact_0ulp": "true",
+          "subgroupShuffleXor_f32_exact_0ulp": "true",
+          "workgroup_vs_cpu_exact_0ulp": "true"
+          }
+        },
+        {
+          "id": 5,
+          "name": "3D Stockham LUT FFT + i32 Charge-Spread Round-Trip",
+          "passed": true,
+          "duration_ms": 1685.502,
+          "summary": "grid=42x40x36 (radices 2,3,4,5,7), i32_shuffle_ulp=0, fft_roundtrip_err=2.256e-7, e2e_vs_host_err=3.760e-7",
+          "metrics": {
+          "grid_dims": "42x40x36",
+          "num_charges": "4096",
+          "charge_spread_i32_shuffled_ulp": "0",
+          "charge_spread_i32_vs_host_max_ulp": "2",
+          "fft_only_max_normalized_roundtrip_err": "2.256e-7",
+          "end_to_end_vs_host_normalized_err": "3.760e-7",
+          "forward_dc_abs_err": "7.749e-7"
+          }
+        }
+      ]
+    }
+  ]
+}
